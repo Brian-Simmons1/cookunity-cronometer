@@ -1,0 +1,14 @@
+{
+  "name": "cookunity-cronometer",
+  "owner": {
+    "name": "Brian Simmons",
+    "url": "https://github.com/Brian-Simmons1"
+  },
+  "plugins": [
+    {
+      "name": "cookunity-cronometer",
+      "source": "./",
+      "description": "Add your CookUnity meals to Cronometer as custom foods with the full nutrition label, done by Claude in your own browser."
+    }
+  ]
+}

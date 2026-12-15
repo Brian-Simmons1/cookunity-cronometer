@@ -1,0 +1,13 @@
+{
+  "name": "cookunity-cronometer",
+  "version": "0.1.0",
+  "description": "Add your CookUnity meals to Cronometer as custom foods with the full nutrition label, done by Claude in your own browser.",
+  "author": {
+    "name": "Brian Simmons",
+    "url": "https://github.com/Brian-Simmons1"
+  },
+  "homepage": "https://github.com/Brian-Simmons1/cookunity-cronometer",
+  "repository": "https://github.com/Brian-Simmons1/cookunity-cronometer",
+  "license": "MIT",
+  "keywords": ["cookunity", "cronometer", "nutrition", "meal-tracking", "claude-in-chrome"]
+}
