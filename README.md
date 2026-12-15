@@ -2,6 +2,8 @@
 
 **Do you eat CookUnity meals and track them in Cronometer?** This is a [Claude Code](https://claude.com/claude-code) skill that adds each CookUnity meal to Cronometer as a custom food with its **full nutrition label**, so logging a meal takes one tap.
 
+![Claude creating a CookUnity meal as a Cronometer custom food, one field at a time](docs/demo.gif)
+
 You say *"add my new CookUnity meals to Cronometer"*, and Claude:
 
 1. finds your recent CookUnity orders in Gmail (or uses the meals you name)
