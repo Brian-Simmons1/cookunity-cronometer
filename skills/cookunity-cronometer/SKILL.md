@@ -51,6 +51,15 @@ For each new meal:
 3. Serving: one serving named `meal` = the label's grams.
 4. Enter the nutrients **one field at a time**: open the row, confirm the input has focus, type the value,
    then **read that one field back** before going to the next.
+   A reliable way to do this:
+   - Find the row with JS: a `tr` whose `cells[0]` text is the nutrient name, inside a table that has an
+     "Amount" header (the nutrition-label preview has rows with the same names: skip those).
+     Nutrient names on the form: Energy, Total Carbs, Fiber, Sugars, Added Sugars, Fat, Saturated,
+     Trans-Fats, Cholesterol, Protein, Vitamin D, Calcium, Iron, Potassium, Sodium.
+   - Open it by scrolling the row into view (`behavior: 'instant'`) and dispatching
+     mousedown/mouseup/click on `cells[1]`. Check that `document.activeElement` is an INPUT inside that row.
+   - Type the value with a real keystroke `type` action.
+   - Commit with `document.activeElement.blur()` (not Enter), wait ~500 ms, and read `cells[1]` back.
 5. Before saving, check every field against the label again.
 6. Save. If an **"Update old entries?"** dialog appears, answer it (see gotchas). Then reload, reopen the
    food and confirm the `Food #` and the values.
@@ -68,6 +77,10 @@ same `Food #` shows the new name.
 - **Enter in a nutrient amount moves focus to that row's %DV box, and then on to other fields.** Stray
   keystrokes land in the wrong fields (a sodium value of 710 once ended up as cholesterol %DV,
   i.e. 2130 mg). Escape does not undo it. Never send "Enter" and "Escape" together in one key action.
+- **Screenshot coordinates may not be page coordinates.** If the screenshot frame is narrower than
+  `window.innerWidth`, multiply `getBoundingClientRect()` values by `screenshotWidth / innerWidth` before
+  clicking. Otherwise clicks land a few rows off, in the wrong nutrient.
+- In the serving row, Tab from Measure skips Grams. Click the Grams cell directly.
 - "Protein" is both a section header row and a nutrient row. Match the row where cell[1] != "Amount".
 - Vitamin D is entered in **IU**: 1 mcg = 40 IU.
 - After a full reload, the entries in the custom foods list are plain divs. Match them by NFC-normalized text.
