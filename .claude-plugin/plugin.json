@@ -1,6 +1,6 @@
 {
   "name": "cookunity-cronometer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Add your CookUnity meals to Cronometer as custom foods with the full nutrition label, and keep them current when recipes change, done by Claude in your own browser.",
   "author": {
     "name": "Brian Simmons",

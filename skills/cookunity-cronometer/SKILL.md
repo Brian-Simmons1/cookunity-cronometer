@@ -78,7 +78,10 @@ For each existing meal:
 
 1. Reload, open the food from the custom foods list, and read its current serving grams and all 15
    nutrient amounts (`cells[1]` of the rows in the "Amount" table, plus the `meal` serving's grams).
-2. Compare with this week's label. Treat Cronometer's two-decimal display as equal to the label's value
+2. Compare with this week's label. Foods the user made by hand often have only calories and macros, with
+   the other nutrients blank (`-`), and a serving that isn't `meal` (e.g. `340 g` or `container`). Blank
+   fields count as a difference only if the user wants them filled; ask once per sync. Never restructure
+   an existing serving: past entries are logged against it. Treat Cronometer's two-decimal display as equal to the label's value
    (`26.40` = `26.4`). Vitamin D: compare in IU.
 3. **All equal:** change nothing. Report it as **unchanged**.
 4. **Anything differs:** edit only the fields that differ, one at a time, exactly as in step 3.4
@@ -86,14 +89,17 @@ For each existing meal:
    changed. Don't touch the name in the same save (see Renaming).
 5. Before saving, read back every field against this week's label.
 6. Click **SAVE CHANGES**. The food is already in the diary, so the **"Update old entries?"** dialog
-   appears. **Choose the option that leaves past diary entries as they were** (normally **No**): past
-   days were eaten with the old recipe and must keep its numbers. Read the dialog's text before
-   clicking. If its wording doesn't make clear which button keeps old entries unchanged, stop and ask
-   the user. Never guess on this dialog.
-7. Reload, reopen the food, and confirm the same `Food #` now shows the new values.
+   appears. It reads: *"This item is used in the following places: N servings in the diary. Would you
+   like to update past entries with the changes you have made?"* with **NO** and **YES** buttons.
+   **Click NO**: past days were eaten with the old recipe and must keep its numbers. If the wording is
+   ever different and doesn't make clear which button keeps old entries unchanged, stop and ask the
+   user. Never guess on this dialog.
+7. Reload and reopen the food. **Answering NO gives the food a new `Food #`** (Cronometer keeps the old
+   version, hidden, for the past diary entries). So confirm instead that the list still shows the name
+   **once** and that the reopened food has the new values.
 8. The first time this skill updates a food for a user, also check one past diary day that logged it
    (if there is one in the last few weeks): its calories for that entry must still be the old ones. If
-   they changed, stop and tell the user. The dialog didn't behave as expected.
+   they changed, stop and tell the user.
 9. Report it as **updated**, listing each changed field as `old → new` (e.g. `Sodium 1092 → 1150 mg`).
 
 ## Renaming an existing food to the standard name
