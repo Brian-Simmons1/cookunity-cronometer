@@ -4,13 +4,13 @@
 
 ![Claude creating a CookUnity meal as a Cronometer custom food, one field at a time](docs/demo.gif)
 
-You say *"add my new CookUnity meals to Cronometer"*, and Claude:
+You say *"sync my CookUnity meals to Cronometer"*, and Claude:
 
 1. finds your recent CookUnity orders in Gmail (or uses the meals you name)
-2. checks which ones Cronometer already has
-3. reads each new meal's full nutrition label from your CookUnity account
-4. creates the custom food in Cronometer as `CookUnity, <meal name>`, with 1 serving = the whole meal, and reads back every field to check it before saving
-5. reports what it created, what it skipped and anything that failed
+2. reads each meal's full nutrition label from your CookUnity account
+3. creates any meal Cronometer doesn't have yet as `CookUnity, <meal name>`, with 1 serving = the whole meal, and reads back every field to check it before saving
+4. for meals you already have, compares this week's label with the custom food. CookUnity often changes a recipe under the same name, so if anything differs, it updates the food **without changing your past diary entries**, which keep the nutrition you actually ate
+5. reports what it created, what it updated (each `old → new`), what was unchanged and anything that failed
 
 Nutrients included: calories, fat, saturated fat, trans fat, cholesterol, sodium, carbs, fiber, sugars, added sugars, protein, vitamin D, calcium, iron and potassium.
 
